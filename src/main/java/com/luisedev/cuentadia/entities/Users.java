@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Set;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -24,8 +26,8 @@ public class Users {
     private String password;
 
 
-    @OneToOne(mappedBy = "user")
-    private Voucher voucher;
+    @OneToMany(mappedBy = "user")
+    private Set<Voucher> voucher;
 
 
 }

@@ -26,8 +26,8 @@ public class Account {
     @OneToMany(mappedBy = "account")
     private Set<Recurring_expenses> recurringExpenses;
 
-    @OneToOne(mappedBy = "account")
-    private Voucher voucher;
+    @OneToMany(mappedBy = "account")
+    private Set<Voucher> voucher;
 
     public Account(String name, String type, double initialBalance) {
         this.name = name;

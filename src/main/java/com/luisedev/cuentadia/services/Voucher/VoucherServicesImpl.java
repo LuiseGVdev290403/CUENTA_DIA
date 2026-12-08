@@ -6,6 +6,7 @@ import com.luisedev.cuentadia.entities.*;
 import com.luisedev.cuentadia.mappers.voucher.VoucherMapper;
 import com.luisedev.cuentadia.repository.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Set;
@@ -34,6 +35,7 @@ public class VoucherServicesImpl implements VoucherServices {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<VoucherResponse> voucherResponseList() {
         List<Voucher> voucherList = voucherRepository.findAll();
         return voucherMapper.toVoucherResponseList(voucherList);

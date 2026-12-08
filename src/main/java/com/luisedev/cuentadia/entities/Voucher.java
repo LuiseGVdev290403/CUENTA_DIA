@@ -27,15 +27,15 @@ public class Voucher {
     private Date date;
     private String receipt_url; // photo voucher
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id")
     private Users user;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "store_id", referencedColumnName = "idStore")
     private Store store;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "account_id", referencedColumnName = "id")
     private Account account;
 
